@@ -1,38 +1,107 @@
-.App {
-  text-align: center;
+/* --- PEGA ESTO EN src/App.css (Reemplaza todo lo anterior) --- */
+
+:root {
+  --primary: #00a8e8;
+  --primary-dark: #0077a3;
+  --bg: #f8f9fa;
+  --text: #333;
+  --white: #ffffff;
+  --gray: #e9ecef;
+  --radius: 12px;
+  --shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  padding-bottom: 50px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* --- Layout --- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* --- Navbar --- */
+.navbar {
+  background: var(--white);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand { font-size: 1.5rem; font-weight: bold; color: var(--primary); text-decoration: none; }
+.nav-links a { margin-left: 20px; text-decoration: none; color: var(--text); font-weight: 500; }
+.cart-badge { background: var(--primary); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; margin-left: 5px; }
+
+/* --- Grid de Productos --- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  height: 100%; /* Asegura altura igual */
 }
 
-.App-link {
-  color: #61dafb;
-}
+.product-card:hover { transform: translateY(-5px); }
+.product-card img { width: 100%; height: 200px; object-fit: cover; }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Importante: Wrapper para el contenido */
+.product-info { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+.product-info h3 { margin-bottom: 10px; font-size: 1.1rem; }
+.price { color: var(--primary); font-weight: bold; font-size: 1.2rem; margin-top: auto; margin-bottom: 15px;}
+
+/* Botones */
+.btn {
+  display: block;
+  text-align: center;
+  background: var(--primary); color: white; border: none; padding: 10px; 
+  border-radius: 8px; cursor: pointer; width: 100%; margin-top: 10px;
+  font-weight: bold; transition: background 0.2s; text-decoration: none;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: white; }
+
+/* --- Detalles --- */
+.detail-container { display: flex; gap: 40px; background: white; padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow); margin-top: 20px; }
+.detail-image { width: 50%; max-width: 500px; border-radius: var(--radius); object-fit: cover; }
+.detail-info { flex: 1; display: flex; flex-direction: column; justify-content: center;}
+.detail-info h1 { margin-bottom: 10px; color: var(--primary); }
+.detail-description { line-height: 1.6; color: #666; margin: 20px 0; }
+
+/* --- Carrito y Admin (Tablas) --- */
+.cart-item { display: flex; justify-content: space-between; align-items: center; background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.cart-total { text-align: right; font-size: 1.5rem; margin-top: 20px; font-weight: bold; }
+
+/* Estilo extra para tablas (Admin) */
+table { width: 100%; border-collapse: collapse; background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-top: 20px; }
+th { background: var(--primary); color: white; padding: 15px; text-align: left; }
+td { padding: 15px; border-bottom: 1px solid var(--gray); }
+tr:last-child td { border-bottom: none; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .detail-container { flex-direction: column; }
+  .detail-image { width: 100%; }
 }
